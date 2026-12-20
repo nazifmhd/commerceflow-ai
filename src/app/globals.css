@@ -1,0 +1,273 @@
+@import "tailwindcss" source("..");
+
+/* CommerceFlow design tokens.
+   Operations console: warm neutral canvas, indigo primary, coral accent,
+   Geist for the interface and Geist Mono for SKUs, bins and figures.
+   Storefront: a lighter, editorial surface with Instrument Serif headlines
+   (scoped under .shopfront so the two never look alike). */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-paper: #f6f3ee;
+  --color-paper-2: #ece7df;
+  --color-card: #fffdfa;
+  --color-raised: #fbf9f5;
+  --color-field: #ffffff;
+  --color-ink: #1f1b16;
+  --color-ink-2: #574f45;
+  --color-ink-3: #8a8073;
+  --color-line: #e3dcd1;
+  --color-line-2: #eee8df;
+  --color-nav: #1d1b2e;
+  --color-nav-2: #2a2842;
+
+  --color-brand: var(--brand, #3b3f9e);
+  --color-brand-600: color-mix(in oklab, var(--brand, #3b3f9e) 80%, black);
+  --color-brand-ink: #ffffff;
+  --color-brand-soft: color-mix(in oklab, var(--brand, #3b3f9e) 11%, white);
+  --color-brand-tint: color-mix(in oklab, var(--brand, #3b3f9e) 4%, white);
+  --color-accent: var(--accent, #e8664f);
+  --color-accent-soft: color-mix(in oklab, var(--accent, #e8664f) 14%, white);
+  --color-accent-ink: #ffffff;
+
+  /* Storefront surface */
+  --color-shop: #faf7f2;
+  --color-shop-2: #f1ebe2;
+  --color-shop-ink: #24201b;
+  --color-shop-muted: #6f665b;
+  --color-shop-line: #e6dfd4;
+  --color-clay: #b5532f;
+  --color-moss: #5d6b4a;
+
+  /* Status semantics */
+  --color-lime: #4d7c0f;
+  --color-lime-soft: #eef6dc;
+  --color-mint: #127a55;
+  --color-mint-soft: #dcf1e6;
+  --color-amber: #9a5b06;
+  --color-amber-soft: #fcefd4;
+  --color-rose: #b42336;
+  --color-rose-soft: #fbe3e5;
+  --color-violet: #5b46b0;
+  --color-violet-soft: #ece8fa;
+  --color-sky: #1d5f99;
+  --color-sky-soft: #e2eef9;
+  --color-slate: #6b645b;
+  --color-slate-soft: #efebe5;
+
+  --shadow-card: 0 1px 2px rgb(40 30 20 / 0.05), 0 8px 24px -16px rgb(40 30 20 / 0.22);
+  --shadow-pop: 0 24px 56px -20px rgb(29 27 46 / 0.38), 0 2px 6px rgb(29 27 46 / 0.06);
+  --shadow-lift: 0 14px 30px -14px color-mix(in oklab, var(--brand, #3b3f9e) 55%, transparent);
+  --shadow-product: 0 1px 1px rgb(40 30 20 / 0.04), 0 18px 40px -24px rgb(40 30 20 / 0.35);
+
+  --animate-rise: rise 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 200ms ease both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-slide-in: slide-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-slide-up: slide-up 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Dark surfaces (sidebar, hero overlays) keep text legible. */
+.on-dark {
+  color-scheme: dark;
+  --color-ink: #f3f1fa;
+  --color-ink-2: #c3c0d8;
+  --color-ink-3: #8e8aa8;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-2: rgb(255 255 255 / 0.06);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-feature-settings: "zero" 1;
+}
+
+/* ── Storefront ── */
+.shopfront {
+  background: var(--color-shop);
+  color: var(--color-shop-ink);
+  --color-ink: var(--color-shop-ink);
+  --color-ink-2: #4a433a;
+  --color-ink-3: var(--color-shop-muted);
+  --color-line: var(--color-shop-line);
+  --color-line-2: #eee8de;
+  --color-card: #ffffff;
+}
+.shopfront ::selection {
+  background: color-mix(in oklab, var(--color-clay) 25%, transparent);
+}
+.shopfront :focus-visible {
+  outline-color: var(--color-shop-ink);
+}
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.product-tile {
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 260ms ease;
+}
+.product-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-product);
+}
+.product-tile:hover .product-art {
+  transform: scale(1.03);
+}
+.product-art {
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.linen {
+  background-image: repeating-linear-gradient(0deg, rgb(80 60 30 / 0.025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(80 60 30 / 0.02) 0 1px, transparent 1px 4px);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-paper-2) 0px, var(--color-raised) 120px, var(--color-paper-2) 240px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.5rem;
+}
+
+.dot-live {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+.nav-scroll,
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.canvas-wash {
+  background-image:
+    radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--color-brand) 6%, transparent), transparent 40%),
+    radial-gradient(circle at 96% 4%, color-mix(in oklab, var(--color-accent) 7%, transparent), transparent 34%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prose-answer p + p {
+  margin-top: 0.55rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-brand);
+}
+.shopfront input[type="checkbox"],
+.shopfront input[type="radio"] {
+  accent-color: var(--color-shop-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, aside, .no-print { display: none !important; }
+  body { background: white; color: black; }
+  main { padding: 0 !important; }
+}
+
+/* Grid children may shrink below their content width (long refs, truncated text). */
+.grid > * {
+  min-width: 0;
+}
+
+.select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8073' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 14px;
+}

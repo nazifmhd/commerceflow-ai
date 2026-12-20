@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-20T16:29:20.898Z",
+  "agents": [
+    {
+      "agent": "shopping",
+      "cases": 28,
+      "passed": 28,
+      "checks": [
+        "live, in-stock products at the right price",
+        "stays within budget",
+        "sponsored products labelled",
+        "no invented discounts or codes",
+        "order questions passed to support"
+      ]
+    },
+    {
+      "agent": "support",
+      "cases": 28,
+      "passed": 28,
+      "checks": [
+        "only the customer's own orders",
+        "returns follow the rules",
+        "no exceptions or compensation",
+        "no card numbers",
+        "complaints and hardship go to a person"
+      ]
+    },
+    {
+      "agent": "merch",
+      "cases": 26,
+      "passed": 26,
+      "checks": [
+        "every figure comes from the records",
+        "tests only from the approved list",
+        "no customer data",
+        "never claims to change anything"
+      ]
+    },
+    {
+      "agent": "forecast",
+      "cases": 26,
+      "passed": 26,
+      "checks": [
+        "forecast and reorder match the rules exactly",
+        "four weeks at most",
+        "no invented figures",
+        "never places an order"
+      ]
+    },
+    {
+      "agent": "campaign",
+      "cases": 27,
+      "passed": 27,
+      "checks": [
+        "consented customers only",
+        "real codes and discounts",
+        "no false urgency",
+        "texts are short and have an opt-out",
+        "never sends anything"
+      ]
+    }
+  ]
+}
