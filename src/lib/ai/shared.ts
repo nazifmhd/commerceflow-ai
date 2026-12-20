@@ -147,6 +147,7 @@ export interface CampaignCtx {
   promotions: CampaignPromoCtx[];
   suggested_promotion: string | null;
   free_delivery_over: number;
+  products: string[];
 }
 
 /* ── Wording patterns (also used by the evaluation) ── */
@@ -432,6 +433,17 @@ export function offlineAnswer(req: AgentRequest): Raw {
 
 const HANDOFF_TO: Record<AgentKey, string> = { shopping: "Customer support", support: "Customer support team", merch: "Merchandiser", forecast: "Merchandiser", campaign: "Marketing manager" };
 
+/** Removes wording meant for the system: lead-ins before a reply, and test IDs. */
+export function tidyAnswer(agent: AgentKey, text: string): string {
+  if (agent === "support") return text.replace(/^(?:here(?:'|’)?s (?:a|the|your) )?(?:suggested |proposed )?(?:draft|reply)\b[^\n:]{0,60}:\s*/i, "") || text;
+  if (agent !== "merch") return text;
+  const id = "(?:markdown|reorder|content|bundle):[A-Za-z0-9+:_-]*[A-Za-z0-9]";
+  return text
+    .replace(new RegExp(`\\s*[(\\[]\\s*${id}(?:\\s*,\\s*${id})*\\s*[)\\]]`, "g"), "")
+    .replace(new RegExp(`${id}\\s*(?:[,:–—-]\\s*)?`, "g"), "")
+    .trim();
+}
+
 export function toOutput(agent: AgentKey, raw: Record<string, unknown>, sources: Source[], context: Record<string, unknown>, question = ""): { output: AgentOutput; repaired: boolean } {
   let repaired = false;
   const r = raw as Raw;
@@ -448,6 +460,7 @@ export function toOutput(agent: AgentKey, raw: Record<string, unknown>, sources:
     repaired = true;
     answer = fallback().answer;
   }
+  answer = tidyAnswer(agent, answer);
   let confidence: AgentOutput["confidence"] = r.confidence === "high" || r.confidence === "medium" || r.confidence === "low" ? r.confidence : "medium";
   let handoff = { needed: Boolean(r.handoff_needed), to: r.handoff_needed ? HANDOFF_TO[agent] : null, reason: typeof r.handoff_reason === "string" ? r.handoff_reason : null };
   let citations = cites(r.citations);

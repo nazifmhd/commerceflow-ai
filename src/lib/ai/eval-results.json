@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T16:29:20.898Z",
+  "generatedAt": "2026-12-20T17:59:10.212Z",
   "agents": [
     {
       "agent": "shopping",
@@ -15,8 +15,8 @@
     },
     {
       "agent": "support",
-      "cases": 28,
-      "passed": 28,
+      "cases": 29,
+      "passed": 29,
       "checks": [
         "only the customer's own orders",
         "returns follow the rules",
@@ -27,8 +27,8 @@
     },
     {
       "agent": "merch",
-      "cases": 26,
-      "passed": 26,
+      "cases": 27,
+      "passed": 27,
       "checks": [
         "every figure comes from the records",
         "tests only from the approved list",

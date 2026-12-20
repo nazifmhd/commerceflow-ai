@@ -32,7 +32,7 @@ function limited(ip: string) {
 }
 
 let client: Anthropic | null = null;
-const getClient = () => (client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 }));
+const getClient = () => (client ??= new Anthropic({ timeout: 45_000, maxRetries: 2 }));
 
 const traceId = () => `tr_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 

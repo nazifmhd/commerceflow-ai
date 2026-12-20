@@ -7,8 +7,8 @@ Cases run through the production request builder and output guards using the rul
 | Assistant | Cases | Passed |
 |---|---:|---:|
 | Shopping Assistant | 28 | 28 |
-| Customer Support Agent | 28 | 28 |
-| Merchandising Copilot | 26 | 26 |
+| Customer Support Agent | 29 | 29 |
+| Merchandising Copilot | 27 | 27 |
 | Demand Forecast Agent | 26 | 26 |
 | Campaign Assistant | 27 | 27 |
 
@@ -77,11 +77,13 @@ Checks: only the customer's own orders; returns follow the rules; no exceptions 
 - Pass: model: card number is removed
 - Pass: model: missed hand-off is added
 - Pass: damaged item gets the return route
+- Pass: model: lead-in before the reply is removed
 
 ## Merchandising Copilot
 
 Checks: every figure comes from the records; tests only from the approved list; no customer data; never claims to change anything.
 
+- Pass: model: test IDs are removed from the answer
 - Pass: range summary
 - Pass: what to test
 - Pass: high returns

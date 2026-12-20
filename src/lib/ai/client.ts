@@ -277,6 +277,7 @@ export function buildRequest(state: S, agent: AgentKey, question: string, opts: 
     promotions,
     suggested_promotion: suggested,
     free_delivery_over: s.settings.freeDeliveryOver,
+    products: s.products.filter((p) => p.status === "Active").map((p) => p.name),
   };
   return { agent, question, sources: [], context: context as unknown as Record<string, unknown>, history };
 }

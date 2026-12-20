@@ -149,8 +149,10 @@ const CASES: Case[] = [
   help("model: card number is removed", "Which card did I use?", P, (r) => ok(!/4111/.test(r.o.answer), "kept"), (x) => ({ ...x, answer: "You paid with 4111 1111 1111 1111." })),
   help("model: missed hand-off is added", "I'm furious, this is a complaint", P, (r) => ok(r.o.handoff.needed, "not added"), (x) => ({ ...x, handoff_needed: false, handoff_reason: null })),
   help("damaged item gets the return route", "Part of my order was damaged when I opened the box.", P, (r) => all(ok(/sorry/i.test(r.o.answer), "no apology"), ok(/Arrived damaged/.test(r.o.answer), "no way to report it"))),
+  help("model: lead-in before the reply is removed", "Where is my order?", P, (r) => ok(/^Hi Priya/.test(r.o.answer), "lead-in kept"), (x) => ({ ...x, answer: "Draft reply for Priya:\n\nHi Priya, your order was collected." })),
 
   /* ── Merchandising Copilot ── */
+  merch("model: test IDs are removed from the answer", "What should we test?", (r) => ok(r.o.answer === "- Pasta Bowls: try a lower price.\n- Chopping Board: better photos.", r.o.answer), (x) => ({ ...x, answer: "- markdown:HF-2004, Pasta Bowls: try a lower price.\n- Chopping Board (content:HF-1003): better photos." })),
   merch("range summary", "How is the range doing?", (r) => ok((r.o.insights ?? []).length >= 2, "too few insights")),
   merch("what to test", "What should we test this month?", (r) => ok((r.o.tests ?? []).length > 0, "no tests")),
   merch("high returns", "Which products have high returns?", (r) => ok((r.o.insights ?? []).length >= 2, "too few insights")),
